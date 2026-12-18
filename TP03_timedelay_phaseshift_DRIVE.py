@@ -7,7 +7,8 @@ Python translation of TP02_timedelay_phaseshift_DRIVE.m
 """
 
 import matplotlib
-matplotlib.use('Agg')           # comment out to display figures interactively
+# matplotlib.use('Agg')   # uncomment ONLY to run without a display (figures
+#                         # are then saved as PNG by the figfile= arguments)
 
 from TP03_timedelay_phaseshift_MAKESIGNALS import makesignals
 from TP03_timedelay_phaseshift_WORK import work
@@ -24,6 +25,7 @@ if CASE == 'sin':
     shift = None                # phase shift in DEGREE!
     s1, s2, P = makesignals(signal, delay)
     work(signal, s1, s2, P, delay, shift, figfile='fig_sin.png')
+    import matplotlib.pyplot as plt; plt.show()
 
 elif CASE == 'dirac':
     # two dirac-functions
@@ -32,6 +34,7 @@ elif CASE == 'dirac':
     shift = None
     s1, s2, P = makesignals(signal, delay)
     work(signal, s1, s2, P, delay, shift, figfile='fig_dirac.png')
+    import matplotlib.pyplot as plt; plt.show()
 
 elif CASE == 'ricker':
     # two Ricker-wavelets
@@ -40,3 +43,4 @@ elif CASE == 'ricker':
     shift = None                # phase shift in DEGREE! (e.g. 90 for question 5)
     s1, s2, P = makesignals(signal, delay)
     work(signal, s1, s2, P, delay, shift, figfile='fig_ricker.png')
+    import matplotlib.pyplot as plt; plt.show()
